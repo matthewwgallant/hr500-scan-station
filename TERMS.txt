@@ -1,0 +1,34 @@
+HR500 SCAN STATION  -  TERMS
+============================
+
+Made by Matthew Gallant. Copyright (c) 2026 Matthew Gallant. All rights reserved,
+except as said here.
+
+1. Free to use. You may use HR500 Scan Station for free, for any scanning,
+   personal or paid work.
+
+2. Free to share. You may give copies of the unchanged Setup to other people,
+   as long as you don't charge for it.
+
+3. Not for sale. You may not sell it, charge for it, or include it in anything
+   you sell (for example, bundled with a scanner or a PC), without the maker's
+   written permission.
+
+4. No changes. Don't change, take apart or pass off the app as your own work.
+
+5. No warranty. It is given as it is, free, and you use it at your own risk.
+   The maker isn't responsible for any damage or loss: to the scanner, film,
+   pictures, data or computer, or anything else.
+
+6. Not Kodak's. HR500 Scan Station is not made by, connected with or supported
+   by Kodak or Halse. It contains no Kodak software or files. "Kodak" and
+   "HR500" are only used to say which scanner it works with.
+
+7. Updates. If "Check for updates" is on (Settings), the app asks GitHub once
+   at start-up whether a newer version exists. It sends nothing about you or
+   your pictures.
+
+The parts it is built with keep their own free licenses: Python (PSF License),
+NumPy (BSD), Pillow (MIT-CMU), ONNX Runtime (MIT), and the LaMa fill model in
+Speck's dust removal (Apache 2.0). Speck also carries Microsoft's Visual C++
+runtime, passed on under Microsoft's redistribution terms.

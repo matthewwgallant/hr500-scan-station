@@ -1,0 +1,198 @@
+HR500 SCAN STATION  -  BETA 1 (December 2026)
+=============================================
+
+A scan app for the Kodak HR500 Plus film scanner on a Windows 10 or 11 PC.
+It scans 35 mm strips (Halse strip gate), 120 film (Halse 120 gate),
+mounted slides (slide drive or a manual holder) and 70 mm, with its own
+color and black-and-white looks, its own infrared dust removal for color
+film and slides, and Speck dust removal for black-and-white film.
+
+It needs none of Kodak's files and no Kodak dongle.
+
+Free to use and to share, not to sell, with no warranty: see
+"TERMS - HR500 SCAN STATION.txt".
+
+This is a beta, and you are one of the first to try it. The app it comes
+from has scanned real rolls on the HR500 it was made on, but nobody has
+reported a real scan with this Setup yet, and it has never run on another
+HR500. Try it on film you can scan again some other way, and please tell us
+what happens (see "What to send back" at the end).
+
+
+WHAT YOU NEED
+-------------
+- A Kodak HR500 Plus, switched on and working.
+- A Windows 10 or 11 PC (64-bit) with:
+  - a SCSI card with a working driver, and the scanner on its SCSI cable
+    (see "1. The SCSI card" below);
+  - a serial port (COM1, or a USB-to-serial adapter) for the strip gate
+    or slide drive;
+  - about 1 GB free for the app, plus room for scans (about 4 GB a roll at
+    the largest size; the app clears old scans by itself).
+- Administrator rights on the PC (the app asks Windows each time it
+  starts: the SCSI card can only be reached that way).
+
+
+1. THE SCSI CARD (once)
+-----------------------
+Skip this if your scanner already works on this PC (for example with SAM).
+
+The HR500 is a 68-pin Wide SCSI device. The card known to work (Windows 10):
+
+- LSI 20320IE (also sold as HP SC11Xe), PCIe x1, external 68-pin VHDCI.
+  Windows doesn't include its driver: use LSI's (Broadcom's) Ultra320
+  driver "lsi_scsi" 1.28.03 for Windows Server 2008 / Vista 64-bit
+  (download "LSIMPT_SCSI_W2k8" from Broadcom's support site; use the
+  lsimpt_scsi_srv08_x64 folder).
+
+To install the driver:
+  1. Fit the card, start Windows.
+  2. Right-click Start > Device Manager.
+  3. Under "Other devices" you'll see "SCSI Controller" with a yellow
+     mark. Right-click it > Update driver > Browse my computer for
+     drivers, choose the driver's folder, Next.
+  4. It now shows under "Storage controllers" (for the LSI card: "LSI
+     Adapter, Ultra320 SCSI 2000 series").
+  5. Scanner on and cabled: Action > Scan for hardware changes. "KODAK
+     HR500 SCANNER SCSI Scanner Device" appears under Other devices with
+     a yellow mark. That's normal: it needs no driver.
+
+  If Windows crashes (blue screen) or the card shows "code 12", turn off
+  VT-d ("Virtualization for Direct I/O") in the PC's BIOS setup.
+
+Best avoided: old PCI cards in a PCIe-to-PCI adapter (one, with a borrowed
+driver, hung on the app's kind of commands on Windows 11), Thunderbolt boxes,
+and narrow 50-pin cards.
+
+OLD CARD FIX: if an old card hangs for about a minute when the app connects
+(or SAM gives "Error 238" on it), make a text file called hr500server.ini in
+C:\HR500 Scan Station\scanner with these two lines:
+
+    [link]
+    pad_odd=1
+
+Quit the app, switch the scanner off for 30 seconds and on again, then start
+the app. Leave this out if your card works. (Already have an hr500server.ini?
+Add the two lines at its end. Updates keep it.)
+
+The cable: keep it at 2 m (6 ft) or shorter. A VHDCI-to-HD68 cable fits the
+card above and the scanner directly.
+
+
+2. INSTALL THE APP
+------------------
+  1. Double-click "HR500 Scan Station Setup.exe".
+  2. Windows may say "Windows protected your PC" (the app isn't signed by a
+     big company). Click "More info", then "Run anyway".
+  3. Click Yes when Windows asks for administrator rights, then Install.
+  4. It goes into C:\HR500 Scan Station and puts an "HR500 Scan Station"
+     icon on the desktop and in the Start menu.
+
+Installing a newer beta over it keeps your rolls and settings. When one is
+out, the app says so at the bottom right ("New version ... Install"); a click
+downloads and installs it. (Settings > Check for updates turns this off.)
+
+
+3. FIRST START
+--------------
+  1. Switch the scanner on first. It beeps as it starts; when the lamp
+     lights and stays lit, it's ready. Give the lamp 10-15 minutes to warm
+     up before calibrating.
+  2. Close SAM, DP2 and the Kodak app if any is open: only one program can
+     use the scanner at a time.
+  3. Double-click the HR500 Scan Station icon and click Yes (administrator).
+     The app opens in its own window.
+     - The scanner off or still starting? The app opens anyway. Switch it on,
+       wait a minute, then press Connect in Live view.
+  4. Settings (top right): check "Save to" (your Pictures folder, in
+     "HR500 Scan Station", unless you choose another).
+
+
+4. CALIBRATE
+------------
+The scanner forgets its calibration when it's switched off, so calibrate
+after every switch-on, after changing magnification (35 mm and 120), and
+when you change between color negative, B&W negative and slides.
+The app offers it by itself when it's needed.
+
+  1. Press Calibrate (top right) and choose Color, B&W or Slide.
+  2. Take the strip gate (or slide drive) OFF, so nothing is in the light
+     path. The 70 mm / calibration gate may stay on.
+  3. Set the color filter handle: NEG for color and B&W negatives, POS for
+     slides.
+  4. Press Calibrate. It takes a minute or two.
+  5. Put the gate back, press Done.
+
+The app's color looks were made on one HR500. Kodak shipped one color
+recipe for every HR500, and each scanner's own calibration does the rest,
+so yours should look close. If every roll comes out with the same cast,
+please tell us (and send a frame).
+
+
+5. SCAN
+-------
+  1. New roll. Choose what you're scanning (film strips, 120, slides or a
+     manual holder), the roll number, Format, Film, Look and Size, then
+     Start.
+  2. Push the first strip into the gate when the app asks. The gate pulls it
+     in and the app finds the first frame (and focuses the first time).
+  3. Manual: Enter scans, N goes on to the next frame and scans it, the
+     arrows move the film, Space takes a fresh look.
+     Auto: the whole strip by itself. Esc pauses.
+  4. At the end of a strip, E ejects it. Put in the next strip.
+  5. Tab opens Edit: color, density, crop, dust removal, one frame or many.
+     Enter = OK and next.
+
+Press ? in the app for all the keys, and Help (top right) for how-tos and
+what to do when something goes wrong.
+
+Finished pictures go to Pictures\HR500 Scan Station\<order>\<roll>.
+The scans the app keeps for re-editing are in C:\HR500 Scan Station\app\rolls.
+
+Quit: the Quit button (top right) or close the window. A strip in the gate is
+ejected first, and the scanner is let go, so SAM or another program can use it.
+
+
+SAFETY
+------
+- The app never sends the scanner's long-roll film commands, never writes
+  files or firmware to the scanner, and never clears its logs.
+- Only calibrate with the strip gate off the light path.
+- Scanner stuck (every command failing, "error 1117")? Switch the scanner
+  off, wait 30 seconds, switch it on, calibrate. Restarting the PC doesn't
+  help.
+
+
+KODAK FILES (optional)
+----------------------
+The app doesn't need them. If you have the Kodak HR Scanning Application
+installed, its film terms also show in the Film menu (found by themselves,
+or Settings > Kodak files). Kodak's manuals: put the PDFs in a "manuals"
+folder inside C:\HR500 Scan Station and the Help panel links to their pages.
+
+
+ANOTHER COMPUTER DRIVING THE SCANNER (optional)
+-----------------------------------------------
+By default the scanner server only answers programs on this PC. To let
+another computer on your network in, make a text file called
+hr500server.ini in C:\HR500 Scan Station\scanner with these two lines:
+
+    [network]
+    allow=1
+
+then start the app again (and allow it in the Windows firewall when asked).
+
+
+UNINSTALL
+---------
+Settings > Apps > HR500 Scan Station > Uninstall (or "Uninstall HR500 Scan
+Station.exe" in C:\HR500 Scan Station). It removes the app and its icons.
+Your pictures and your rolls (app\rolls) stay.
+
+
+WHAT TO SEND BACK
+-----------------
+- What worked and what didn't, in your own words.
+- The app's log: C:\HR500 Scan Station\logs\scan-station-log.txt
+- The scanner server's log (newest): C:\HR500 Scan Station\scanner\logs\
+- For a color problem: one finished picture and the roll's folder name.
