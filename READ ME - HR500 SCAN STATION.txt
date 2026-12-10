@@ -1,4 +1,4 @@
-HR500 SCAN STATION  -  BETA 4 (December 2026)
+HR500 SCAN STATION  -  BETA 5 (December 2026)
 =============================================
 
 A scan app for the Kodak HR500 Plus film scanner on a Windows 10 or 11 PC.
@@ -69,6 +69,9 @@ C:\HR500 Scan Station\scanner with these two lines:
 
     [link]
     pad_odd=1
+
+(Windows only lets administrators change files there: right-click Notepad >
+Run as administrator to make it, or make it on the desktop and drag it in.)
 
 Quit the app, switch the scanner off for 30 seconds and on again, then start
 the app. Leave this out if your card works. (Already have an hr500server.ini?
@@ -179,14 +182,16 @@ hr500server.ini in C:\HR500 Scan Station\scanner with these two lines:
     [network]
     allow=1
 
-then start the app again (and allow it in the Windows firewall when asked).
+(made as administrator, as in OLD CARD FIX above), then start the app again
+(and allow it in the Windows firewall when asked).
 
 
 UNINSTALL
 ---------
 Settings > Apps > HR500 Scan Station > Uninstall (or "Uninstall HR500 Scan
 Station.exe" in C:\HR500 Scan Station). It removes the app and its icons.
-Your pictures and your rolls (app\rolls) stay.
+Your pictures, your rolls (app\rolls), scanner backups and anything else you
+put in that folder stay.
 
 
 WHAT TO SEND BACK
