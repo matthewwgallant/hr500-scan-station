@@ -2,7 +2,7 @@
 
 A free scan app for the **Kodak HR500 Plus** film scanner on a Windows 10 or 11 PC.
 
-**Beta 2.** It has only been used on one HR500 so far, its maker's. This page is for the first few owners trying it.
+**Beta 3.** It has only been used on one HR500 so far, its maker's. This page is for the first few owners trying it.
 
 **[Download the latest Setup](https://github.com/matthewwgallant/hr500-scan-station/releases/latest)**
 
