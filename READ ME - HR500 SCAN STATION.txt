@@ -1,4 +1,4 @@
-HR500 SCAN STATION  -  BETA 1 (December 2026)
+HR500 SCAN STATION  -  BETA 2 (December 2026)
 =============================================
 
 A scan app for the Kodak HR500 Plus film scanner on a Windows 10 or 11 PC.
@@ -12,10 +12,9 @@ It needs none of Kodak's files and no Kodak dongle.
 Free to use and to share, not to sell, with no warranty: see
 "TERMS - HR500 SCAN STATION.txt".
 
-This is a beta, and you are one of the first to try it. The app it comes
-from has scanned real rolls on the HR500 it was made on, but nobody has
-reported a real scan with this Setup yet, and it has never run on another
-HR500. Try it on film you can scan again some other way, and please tell us
+This is a beta, and you are one of the first to try it. It scans on the
+HR500 it was made on, but nobody has reported trying it on another one
+yet. Try it on film you can scan again some other way, and please tell us
 what happens (see "What to send back" at the end).
 
 
