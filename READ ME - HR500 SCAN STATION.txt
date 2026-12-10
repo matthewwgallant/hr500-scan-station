@@ -1,4 +1,4 @@
-HR500 SCAN STATION  -  BETA 3 (December 2026)
+HR500 SCAN STATION  -  BETA 4 (December 2026)
 =============================================
 
 A scan app for the Kodak HR500 Plus film scanner on a Windows 10 or 11 PC.
